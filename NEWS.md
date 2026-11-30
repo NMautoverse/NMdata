@@ -6,6 +6,8 @@
 * `NMapplyFilters` gains support for Nonmem variable names containing underscores. This lacking feature was affect other functions that read and process input data files, like `NMscanInput()` and `NMscanData()`.
 
 ## Other improvements
+`NMscanTables()` and `NMscanData()` read output tables that have been gzipped (`.gz` appended to the file name) when the uncompressed file is absent. Requires `R.utils`.
+
 `NMcheckData()` includes a check for special characters in column names. This check no longer flags underscores (_) since these are accepted by Nonmem. Thanks to Maxim Johnson for raising this.
 
 `NMreadExt()` now allows for custom `col.model` values.

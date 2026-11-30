@@ -34,7 +34,10 @@
 ##' @param col.row The name of the row counter column. Optional and
 ##'     only used to check whether the row counter is in the data.
 ##' @param skip.absent Skip missing output table files with a warning?
-##'     Default is FALSE in which case an error is thrown.
+##'     Default is FALSE in which case an error is thrown. Output
+##'     tables compressed with gzip (file name with an added .gz
+##'     extension) are read if the uncompressed file is absent; this
+##'     requires the R.utils package.
 ##' @param meta.only If TRUE, tables are not read, only a table is
 ##'     returned showing what tables were found and some available
 ##'     meta information. Notice, not all meta information (e.g.,
@@ -168,6 +171,8 @@ NMscanTables <- function(file,as.fun,quiet,col.nmrep=TRUE,col.tableno=FALSE,col.
     }
     tables <- list()
 
+    ## gzipped tables: fread reads .gz via R.utils
+    meta[!file.exists(file)&file.exists(paste0(file,".gz")),file:=paste0(file,".gz")]
     meta[,exists:=file.exists(file)]
     meta[,filetype:="output"]    
     meta[,file.mtime:=file.mtime(file)]
