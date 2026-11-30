@@ -161,3 +161,14 @@ test_that("more tab formats",{
     attributes(res)
 })
 
+
+test_that("gzipped output table is found",{
+    skip_if_not_installed("R.utils")
+    dir.tmp <- tempfile(); dir.create(dir.tmp)
+    on.exit(unlink(dir.tmp,recursive=TRUE))
+    file.copy(list.files("testData/nonmem",pattern="^xgxr001",full.names=TRUE),dir.tmp)
+    ref <- NMscanTables(file.path(dir.tmp,"xgxr001.lst"),quiet=TRUE,as.fun="data.table")
+    R.utils::gzip(file.path(dir.tmp,"xgxr001_res.txt"),remove=TRUE)
+    res <- NMscanTables(file.path(dir.tmp,"xgxr001.lst"),quiet=TRUE,as.fun="data.table")
+    expect_equal(res[[1]],ref[[1]])
+})
