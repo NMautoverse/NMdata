@@ -36,8 +36,8 @@
 ##' @param skip.absent Skip missing output table files with a warning?
 ##'     Default is FALSE in which case an error is thrown. Output
 ##'     tables compressed with gzip (file name with an added .gz
-##'     extension) are read if the uncompressed file is absent; this
-##'     requires the R.utils package.
+##'     extension) are read, also if the uncompressed file exists;
+##'     this requires the R.utils package.
 ##' @param meta.only If TRUE, tables are not read, only a table is
 ##'     returned showing what tables were found and some available
 ##'     meta information. Notice, not all meta information (e.g.,
@@ -171,8 +171,12 @@ NMscanTables <- function(file,as.fun,quiet,col.nmrep=TRUE,col.tableno=FALSE,col.
     }
     tables <- list()
 
-    ## gzipped tables: fread reads .gz via R.utils
-    meta[!file.exists(file)&file.exists(paste0(file,".gz")),file:=paste0(file,".gz")]
+    ## gzipped tables: fread reads .gz via R.utils. If both exist, use the .gz.
+    both <- meta[file.exists(file)&file.exists(paste0(file,".gz")),file]
+    if(length(both)){
+        message("Both compressed and uncompressed output table found. Using the compressed one: ",paste(basename(paste0(both,".gz")),collapse=", "))
+    }
+    meta[file.exists(paste0(file,".gz")),file:=paste0(file,".gz")]
     meta[,exists:=file.exists(file)]
     meta[,filetype:="output"]    
     meta[,file.mtime:=file.mtime(file)]
@@ -186,6 +190,15 @@ NMscanTables <- function(file,as.fun,quiet,col.nmrep=TRUE,col.tableno=FALSE,col.
                                      "file.mtime","file"),colnames(meta)))
         ##meta[,sep:=NULL]
         return(as.fun(meta))
+    }
+
+    ## fread needs R.utils to read gzipped files
+    if(any(grepl("\\.gz$",meta$file))){
+        loadres <- requireNamespace("R.utils",quietly=TRUE)
+        if(!loadres) {
+            message("R.utils not found. Please install it to read .gz files.")
+            return(NULL)
+        }
     }
 
 ######## read data

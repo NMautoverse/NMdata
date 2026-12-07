@@ -162,18 +162,23 @@ test_that("more tab formats",{
 })
 
 
-test_that("gzipped output table is found",{
-    skip_if_not_installed("R.utils")
-    dir.tmp <- tempfile(); dir.create(dir.tmp)
-    on.exit(unlink(dir.tmp,recursive=TRUE))
-    file.copy(list.files("testData/nonmem",pattern="^xgxr001",full.names=TRUE),dir.tmp)
-    ref <- NMscanTables(file.path(dir.tmp,"xgxr001.lst"),quiet=TRUE,as.fun="data.table")
-    ## compress with base R so R.utils is only needed by fread
-    file.res <- file.path(dir.tmp,"xgxr001_res.txt")
-    con <- gzfile(paste0(file.res,".gz"),"wb")
-    writeLines(readLines(file.res),con)
-    close(con)
-    unlink(file.res)
-    res <- NMscanTables(file.path(dir.tmp,"xgxr001.lst"),quiet=TRUE,as.fun="data.table")
-    expect_equal(res[[1]],ref[[1]])
+test_that("gzipped output table is read",{
+    loadres <- requireNamespace("R.utils",quietly=TRUE)
+    if(!loadres) {
+        ## message("R.utils not available. Skipping.")
+        expect_true(TRUE)
+    } else {
+        dir.tmp <- tempfile(); dir.create(dir.tmp)
+        on.exit(unlink(dir.tmp,recursive=TRUE))
+        file.copy(list.files("testData/nonmem",pattern="^xgxr001",full.names=TRUE),dir.tmp)
+        file.lst <- file.path(dir.tmp,"xgxr001.lst")
+        file.res <- file.path(dir.tmp,"xgxr001_res.txt")
+        ref <- NMscanTables(file.lst,quiet=TRUE,as.fun="data.table")
+
+        ## both files exist; the .gz must be picked
+        R.utils::gzip(file.res,remove=FALSE)
+        expect_message(res <- NMscanTables(file.lst,quiet=TRUE,as.fun="data.table"),"compressed")
+        expect_equal(basename(NMinfoDT(res)$tables$file[1]),"xgxr001_res.txt.gz")
+        expect_equal(res[[1]],ref[[1]])
+    }
 })
