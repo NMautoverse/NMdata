@@ -180,5 +180,12 @@ test_that("gzipped output table is read",{
         expect_message(res <- NMscanTables(file.lst,quiet=TRUE,as.fun="data.table"),"compressed")
         expect_equal(basename(NMinfoDT(res)$tables$file[1]),"xgxr001_res.txt.gz")
         expect_equal(res[[1]],ref[[1]])
+
+        ## only the .gz exists
+        unlink(file.res)
+        expect_false(file.exists(file.res))
+        res2 <- NMscanTables(file.lst,quiet=TRUE,as.fun="data.table")
+        expect_equal(basename(NMinfoDT(res2)$tables$file[1]),"xgxr001_res.txt.gz")
+        expect_equal(res2[[1]],res[[1]])
     }
 })
