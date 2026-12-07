@@ -168,7 +168,12 @@ test_that("gzipped output table is found",{
     on.exit(unlink(dir.tmp,recursive=TRUE))
     file.copy(list.files("testData/nonmem",pattern="^xgxr001",full.names=TRUE),dir.tmp)
     ref <- NMscanTables(file.path(dir.tmp,"xgxr001.lst"),quiet=TRUE,as.fun="data.table")
-    R.utils::gzip(file.path(dir.tmp,"xgxr001_res.txt"),remove=TRUE)
+    ## compress with base R so R.utils is only needed by fread
+    file.res <- file.path(dir.tmp,"xgxr001_res.txt")
+    con <- gzfile(paste0(file.res,".gz"),"wb")
+    writeLines(readLines(file.res),con)
+    close(con)
+    unlink(file.res)
     res <- NMscanTables(file.path(dir.tmp,"xgxr001.lst"),quiet=TRUE,as.fun="data.table")
     expect_equal(res[[1]],ref[[1]])
 })

@@ -27,7 +27,8 @@ Suggests:
     tibble,
     covr,
     htmltools,
-    spelling
+    spelling,
+    R.utils
 Encoding: UTF-8
 BugReports: https://github.com/nmautoverse/NMdata/issues
 Language: en-US
