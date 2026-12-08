@@ -33,7 +33,7 @@ Enhances:
 Encoding: UTF-8
 BugReports: https://github.com/nmautoverse/NMdata/issues
 Language: en-US
-URL: https://nmautoverse.github.io/NMdata/
+URL: https://nmautoverse.github.io/NMdata/, https://github.com/nmautoverse/NMdata
 Config/testthat/edition: 2
 Config/roxygen2/version: 8.0.0
 RoxygenNote: 7.3.3
