@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">NMdata</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.7</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.7.901</span>
       </span>
     </div>
 
@@ -78,7 +78,7 @@
   <div class="col-md-9 contents">
     <div class="page-header">
     <h1>Find and read all output data tables in Nonmem run</h1>
-    <small class="dont-index">Source: <a href="https://github.com/nmautoverse/NMdata/blob/v0.2.7/R/NMscanTables.R" class="external-link"><code>R/NMscanTables.R</code></a></small>
+    <small class="dont-index">Source: <a href="https://github.com/nmautoverse/NMdata/blob/master/R/NMscanTables.R" class="external-link"><code>R/NMscanTables.R</code></a></small>
     <div class="hidden name"><code>NMscanTables.Rd</code></div>
     </div>
 
@@ -167,7 +167,10 @@ properties of the output.</p></dd>
 
 <dt id="arg-skip-absent">skip.absent<a class="anchor" aria-label="anchor" href="#arg-skip-absent"></a></dt>
 <dd><p>Skip missing output table files with a warning?
-Default is FALSE in which case an error is thrown.</p></dd>
+Default is FALSE in which case an error is thrown. Output
+tables compressed with gzip (file name with an added .gz
+extension) are read, also if the uncompressed file exists;
+this requires the R.utils package.</p></dd>
 
 
 <dt id="arg-meta-only">meta.only<a class="anchor" aria-label="anchor" href="#arg-meta-only"></a></dt>
