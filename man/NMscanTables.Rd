@@ -63,7 +63,10 @@ programming up functions which behavior must depend on
 properties of the output.}
 
 \item{skip.absent}{Skip missing output table files with a warning?
-Default is FALSE in which case an error is thrown.}
+Default is FALSE in which case an error is thrown. Output
+tables compressed with gzip (file name with an added .gz
+extension) are read, also if the uncompressed file exists;
+this requires the R.utils package.}
 
 \item{meta.only}{If TRUE, tables are not read, only a table is
 returned showing what tables were found and some available

@@ -161,3 +161,31 @@ test_that("more tab formats",{
     attributes(res)
 })
 
+
+test_that("gzipped output table is read",{
+    loadres <- requireNamespace("R.utils",quietly=TRUE)
+    if(!loadres) {
+        ## message("R.utils not available. Skipping.")
+        expect_true(TRUE)
+    } else {
+        dir.tmp <- tempfile(); dir.create(dir.tmp)
+        on.exit(unlink(dir.tmp,recursive=TRUE))
+        file.copy(list.files("testData/nonmem",pattern="^xgxr001",full.names=TRUE),dir.tmp)
+        file.lst <- file.path(dir.tmp,"xgxr001.lst")
+        file.res <- file.path(dir.tmp,"xgxr001_res.txt")
+        ref <- NMscanTables(file.lst,quiet=TRUE,as.fun="data.table")
+
+        ## both files exist; the .gz must be picked
+        R.utils::gzip(file.res,remove=FALSE)
+        expect_message(res <- NMscanTables(file.lst,quiet=TRUE,as.fun="data.table"),"compressed")
+        expect_equal(basename(NMinfoDT(res)$tables$file[1]),"xgxr001_res.txt.gz")
+        expect_equal(res[[1]],ref[[1]])
+
+        ## only the .gz exists
+        unlink(file.res)
+        expect_false(file.exists(file.res))
+        res2 <- NMscanTables(file.lst,quiet=TRUE,as.fun="data.table")
+        expect_equal(basename(NMinfoDT(res2)$tables$file[1]),"xgxr001_res.txt.gz")
+        expect_equal(res2[[1]],res[[1]])
+    }
+})

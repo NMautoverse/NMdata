@@ -1,3 +1,8 @@
+# NMdata 0.2.8
+
+## New features
+* `NMscanTables()` and `NMscanData()` read output tables that have been gzipped (`.gz` appended to the file name) (preferred over the uncompressed file if both exist). Requires `R.utils`.
+
 # NMdata 0.2.7
 
 ## Bugfixes
